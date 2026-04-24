@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EM Normandie Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Calculatrice scientifique EM Normandie">
+      <header class="calculator__header">
+        <h1>EM Normandie Calculator</h1>
+        <button id="info-button" class="icon-button" type="button" aria-label="Informations">i</button>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div class="display__meta">
+          <span id="status">Pret</span>
+          <button id="copy-result" class="ghost-button" type="button">Copier</button>
+        </div>
+        <div id="expression" class="display__expression">0</div>
+        <output id="result" class="display__result">0</output>
+      </section>
+
+      <section id="basic-pad" class="keypad keypad--basic" aria-label="Touches principales">
+        <button type="button" class="key" data-insert="7">7</button>
+        <button type="button" class="key" data-insert="8">8</button>
+        <button type="button" class="key" data-insert="9">9</button>
+        <button type="button" class="key key--operator" data-insert="/">/</button>
+
+        <button type="button" class="key" data-insert="4">4</button>
+        <button type="button" class="key" data-insert="5">5</button>
+        <button type="button" class="key" data-insert="6">6</button>
+        <button type="button" class="key key--operator" data-insert="*">x</button>
+
+        <button type="button" class="key" data-insert="1">1</button>
+        <button type="button" class="key" data-insert="2">2</button>
+        <button type="button" class="key" data-insert="3">3</button>
+        <button type="button" class="key key--operator" data-insert="-">-</button>
+
+        <button type="button" class="key" data-insert="0">0</button>
+        <button type="button" class="key" data-insert="(">(</button>
+        <button type="button" class="key" data-insert=")">)</button>
+        <button type="button" class="key key--operator" data-insert="+">+</button>
+
+        <button type="button" class="key" data-insert=".">.</button>
+        <button type="button" class="key key--ans" data-action="ans">ANS</button>
+        <button type="button" class="key key--memory" data-action="mplus">M+</button>
+        <button type="button" class="key key--memory" data-action="mminus">M-</button>
+
+        <button type="button" class="key" data-action="toggle-sign">+/-</button>
+        <button type="button" class="key key--danger" data-action="clear">C</button>
+        <button type="button" class="key key--danger" data-action="backspace">CE</button>
+      </section>
+
+      <section id="scientific-pad" class="scientific-panel" aria-label="Touches scientifiques">
+        <div class="scientific-grid">
+          <button type="button" class="key key--scientific" data-insert="sin(">sin</button>
+          <button type="button" class="key key--scientific" data-insert="cos(">cos</button>
+          <button type="button" class="key key--scientific" data-insert="tan(">tan</button>
+          <button type="button" class="key key--scientific" data-insert="sqrt(">sqrt</button>
+
+          <button type="button" class="key key--scientific" data-insert="asin(">asin</button>
+          <button type="button" class="key key--scientific" data-insert="acos(">acos</button>
+          <button type="button" class="key key--scientific" data-insert="atan(">atan</button>
+          <button type="button" class="key key--scientific" data-insert="^">x^y</button>
+
+          <button type="button" class="key key--scientific" data-insert="ln(">ln</button>
+          <button type="button" class="key key--scientific" data-insert="log(">log</button>
+          <button type="button" class="key key--scientific" data-insert="%">%</button>
+          <button type="button" class="key key--scientific" data-insert="!">x!</button>
+
+          <button type="button" class="key key--scientific" data-insert="abs(">abs</button>
+          <button type="button" class="key key--scientific" data-insert="floor(">floor</button>
+          <button type="button" class="key key--scientific" data-insert="ceil(">ceil</button>
+          <button type="button" class="key key--scientific" data-insert="round(">round</button>
+
+          <button type="button" class="key key--scientific" data-insert="pi">pi</button>
+          <button type="button" class="key key--scientific" data-insert="e">e</button>
+          <button type="button" class="key key--scientific" data-action="mc">MC</button>
+          <button type="button" class="key key--scientific" data-action="mr">MR</button>
+        </div>
+        <div class="angle-toggle" role="group" aria-label="Unites angulaires">
+          <button class="mode-button is-active" type="button" data-angle="deg">DEG</button>
+          <button class="mode-button" type="button" data-angle="rad">RAD</button>
+        </div>
+      </section>
+
+      <button type="button" class="key key--equals" data-action="evaluate">=</button>
+
+      <section class="toolbar" aria-label="Options d affichage">
+        <button id="theme-toggle" class="toolbar-button" type="button">Clair/Sombre</button>
+        <button id="layout-toggle" class="toolbar-button" type="button">Basique/Sci</button>
+        <span id="memory-indicator" class="toolbar-pill">Memoire: 0</span>
+      </section>
+
+      <section class="history" aria-label="Historique">
+        <h2>Historique</h2>
+        <ul id="history-list" class="history__list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="info-dialog" class="info-dialog">
+    <div class="info-dialog__content">
+      <h2>EM Normandie Calculator</h2>
+      <p>Calculatrice integree pour Moodle avec mode basique et scientifique, memoire, historique et compatibilite iframe.</p>
+      <button id="close-info" class="toolbar-button" type="button">Fermer</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
